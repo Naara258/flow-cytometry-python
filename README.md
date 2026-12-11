@@ -13,7 +13,11 @@ This is a small learning project that reproduces the logic of a routine flow cyt
 
 ## Live app
 
-Try the interactive version: [Flow Cytometry Gating in Python](https://naara-flow-cytometry.streamlit.app/). Move the sliders to change the simulated positive fraction and the gate percentile, and watch the gated readout track the simulated truth (with the default settings it recovers 32.3% positive against 32% simulated). The app runs on simulated data declared as such, and the first load may take a few seconds while it wakes up.
+Try the interactive version: [Flow Cytometry Gating in Python](https://naara-flow-cytometry.streamlit.app/). In demo mode, move the sliders to change the simulated positive fraction and the gate percentile, and watch the gated readout track the simulated truth (with the default settings it recovers 32.3% positive against 32% simulated). The demo runs on simulated data declared as such, and the first load may take a few seconds while it wakes up.
+
+## Use your own data
+
+The app also analyzes your own measurements. Upload a CSV with one row per event, for example an export from your cytometer software or FlowJo. Multi-column exports work: pick the fluorescence channel (for example FITC-A or PE-A) and the app ignores the rest. Add a negative-control CSV (unstained or isotype) to set the gate from its percentile, or set the gate manually. You get percent positive, MFI (median and geometric mean), a histogram with the gate, and downloadable results. Compensated data with zero or negative events are kept and shown on a symlog scale. Example files (`example_sample.csv`, `example_negative_control.csv`) are included in this repository so you can try the workflow first. Uploaded files are held in memory for your app session and are not saved by the app; closing the session discards them. This is a learning and quick-analysis tool; it does not replace full analysis in dedicated cytometry software.
 
 ## Data
 
